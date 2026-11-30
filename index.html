@@ -17,8 +17,8 @@
         </div>
         <nav class="self-center">
             <ul class="flex items-center list-none gap-5">
-                <li class="bg-[#1f3a2a] px-3 py-2 rounded-2xl">Inventaire</li>
-                <li>Meteo</li>
+                <a href=""><li class="bg-[#1f3a2a] px-3 py-2 rounded-2xl">Inventaire</li></a>
+                <a href="pages/meteo.html"><li>Meteo</li></a>
             </ul>
         </nav>
     </header>
@@ -27,20 +27,20 @@
             <h2>Inventaire</h2>
             <div class="grid grid-cols-3 gap-5">
                 <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="references">
-                    <h3 class="text-[#b9e8c1]">Références</h3>
-                    <p class="text-[#e8f1ea] text-4xl">12</p>
+                    <h3 class="text-[#b9e8c1] sm:text-xl text-sm">Références</h3>
+                    <p class="text-[#e8f1ea] sm:text-4xl">12</p>
                 </div>
                 <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="unites-en-stock">
-                    <h3 class="text-[#b9e8c1]">Unités en stock</h3>
-                    <p class="text-[#e8f1ea] text-4xl">248</p>
+                    <h3 class="text-[#b9e8c1] sm:text-xl text-sm">Unités en stock</h3>
+                    <p class="text-[#e8f1ea] sm:text-4xl">248</p>
                 </div>
                 <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="valeur-totale">
-                    <h3 class="text-[#b9e8c1]">Valeur totale</h3>
-                    <p class="text-[#e8f1ea] text-4xl">18 450 DH</p>
+                    <h3 class="text-[#b9e8c1] sm:text-xl text-sm">Valeur totale</h3>
+                    <p class="text-[#e8f1ea] sm:text-4xl">18 450 DH</p>
                 </div>
             </div>
         </section>
-        <section class="grid grid-cols-5 px-2 gap-4" id="rechercher">
+        <section class="grid sm:grid-cols-5 px-2 gap-4" id="rechercher">
             <div class="flex flex-col gap-2 col-span-2 w-full bg-whit-500">
                 <label class="text-[#b9e8c1]" for="input-rechercher">Rechercher</label>
                 <input class="rounded-xl p-2 border-1 border-[#243a2c]" type="text" id="input-rechercher" placeholder="Nom commun ou scientifique">
@@ -66,9 +66,112 @@
                     <option value="stock">quantité en stock</option>
                 </select>
             </div>
-            <button class="w-auto mt-7 bg-[#7bd389] text-[#0b1a10] rounded-2xl">+ Ajouter une plante</button>
+            <button class="w-auto mt-7 bg-[#7bd389] text-[#0b1a10] rounded-2xl p-2 cursor-pointer">+ Ajouter une plante</button>
         </section>
-        <section id=""></section>
+        <section class="grid grid-cols-2 py-4 px-2 gap-3 sm:grid-cols-3" id="plants-list">
+            <div class="rounded-xl border-1 px-1 flex flex-col gap-3" id="palnte-card">
+                <img class="w-full h-30 p-2 rounded-xl object-fill" src="image.png" alt="plante image">
+                <div class="sm:flex sm:justify-between " id="palnte-info">
+                    <div class="px-2">
+                        <h4 class="font-bold text-xl">Menthe</h4>
+                        <p class="text-xs italic">Mentha spicata</p>
+                    </div>
+                    <p class="sm:px-1 text-sm px-2 py-1 rounded-2xl self-center bg-[#1f3a2a]" id="category">Aromatique</p>
+                </div>
+                <div class="flex justify-between px-2">
+                    <p>42 unités</p>
+                    <p>25 DH</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-1  text-sm sm:text-md">
+                    <button class="border border-[#7bd389] px-2 py-1 rounded-xl">Modifier</button>
+                    <button class="border border-[#ff8a80] px-2 py-1 text-[#ff8a80] rounded-xl">Supprimer</button>
+                </div>
+            </div>
+            <div class="rounded-xl border-1 px-1 flex flex-col gap-3" id="palnte-card">
+                <img class="w-full h-30 p-2 rounded-xl object-fill" src="image.png" alt="plante image">
+                <div class="sm:flex sm:justify-between " id="palnte-info">
+                    <div class="px-2">
+                        <h4 class="font-bold text-xl">Menthe</h4>
+                        <p class="text-xs italic">Mentha spicata</p>
+                    </div>
+                    <p class="sm:px-1 text-sm px-2 py-1 rounded-2xl self-center bg-[#1f3a2a]" id="category">Aromatique</p>
+                </div>
+                <div class="flex justify-between px-2">
+                    <p>42 unités</p>
+                    <p>25 DH</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-1  text-sm sm:text-md">
+                    <button class="border border-[#7bd389] px-2 py-1 rounded-xl">Modifier</button>
+                    <button class="border border-[#ff8a80] px-2 py-1 text-[#ff8a80] rounded-xl">Supprimer</button>
+                </div>
+            </div>
+             <div class="rounded-xl border-1 px-1 flex flex-col gap-3" id="palnte-card">
+                <img class="w-full h-30 p-2 rounded-xl object-fill" src="image.png" alt="plante image">
+                <div class="sm:flex sm:justify-between " id="palnte-info">
+                    <div class="px-2">
+                        <h4 class="font-bold text-xl">Menthe</h4>
+                        <p class="text-xs italic">Mentha spicata</p>
+                    </div>
+                    <p class="sm:px-1 text-sm px-2 py-1 rounded-2xl self-center bg-[#1f3a2a]" id="category">Aromatique</p>
+                </div>
+                <div class="flex justify-between px-2">
+                    <p>42 unités</p>
+                    <p>25 DH</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-1  text-sm sm:text-md">
+                    <button class="border border-[#7bd389] px-2 py-1 rounded-xl">Modifier</button>
+                    <button class="border border-[#ff8a80] px-2 py-1 text-[#ff8a80] rounded-xl">Supprimer</button>
+                </div>
+            </div>
+        </section>
+        <form class=" hidden grid grid-cols-2 gap-5 bg-[#16251c] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div class="col-span-2 flex items-center justify-between p-2" id="header">
+                <h1 class="text-2xl">Ajouter une plante</h1>
+                <span class="w-10 h-10 border border-[#243a2c] flex items-center justify-center rounded-md"><i class="fa-solid fa-xmark text-sm"></i></span>
+            </div>
+            <div class="flex flex-col col-span-2 gap-1 px-2">
+                <label for="plante-name">Nom</label>
+                <input class="rounded-xl p-2 border-1 border-[#243a2c]" type="text" id="plante-name" placeholder="Ex.Lavande">
+            </div>
+            <div class="flex flex-col px-2">
+                <label for="form-categorie">Categorie</label>
+                 <select class="bg-[#0f1a14] p-2 border-1 border-[#243a2c] rounded-xl" id="form-categorie">
+                    <option value="toutes">Toutes</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Succulent">Succulent</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+            </div>
+            <div>
+                <label for="exposition">Exposition</label>
+                <select class="bg-[#0f1a14] p-2 border-1 border-[#243a2c] rounded-xl">
+                    <option value="Mi-ombre">Mi-ombre</option>
+                    <option value="Plein soleil">Plein soleil</option>
+                    <option value="Mi-ombre">Mi-ombre</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Lumière indirecte">Lumière indirecte</option>
+                    <option value="Ombre">Ombre</option>
+                </select>
+            </div>
+            <div class="px-2 flex flex-col gap-1">
+                <label for="forme-Quantité">Quantité</label>
+                <input class="rounded-xl p-2 border-1 border-[#243a2c]"  type="text" id="Quantité">
+            </div>
+              <div class="px-2 flex flex-col gap-1">
+                <label for="forme-price">Prix unitaire (DH)</label>
+                <input class="rounded-xl p-2 border-1 border-[#243a2c]"  type="text" id="Quantité" placeholder="25.00">
+            </div>
+            <div class="col-span-2 flex flex-col gap-1 px-2">
+                <label for="form-imgUrl">URL de l'image (optionnel)</label>
+                <input class="rounded-xl p-2 border-1 border-[#243a2c]" type="text" id="form-imgUrl" placeholder="https://..">
+            </div>
+            <div class="col-span-2 flex justify-end gap-3 p-3">
+                <button class="" type="reset">Annuler</button>
+                <button class="bg-[#7bd389] text-[#0b1a10] rounded-2xl p-2 cursor-pointer" type="submit">Enregistrer</button>
+            </div>
+    </form>
     </main>
     <footer class="pt-2 border-t-1 border-[#243a2c]">
         <p class="text-center text-sm text-[#b9e8c1]">develope by @whoknows</p>
