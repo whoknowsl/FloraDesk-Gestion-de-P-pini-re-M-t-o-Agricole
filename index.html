@@ -6,8 +6,72 @@
     <title>FloraDesk</title>
     <script type="module" src="script.js"></script>
       <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
 </head>
-<body class="bg-green-500/20">
+<body class="bg-[#0f1a14] text-[#e8f1ea]">
+    <header class="sticky top-0 bg-[#13221a] text-white flex justify-between px-4 py-5">
+        <div class="flex items-center gap-1" id="logo">
+            <i class="fa-solid fa-leaf text-green-500 text-2xl"></i>
+            <h1 class="text-4xl">FloraDesk</h1>
+        </div>
+        <nav class="self-center">
+            <ul class="flex items-center list-none gap-5">
+                <li class="bg-[#1f3a2a] px-3 py-2 rounded-2xl">Inventaire</li>
+                <li>Meteo</li>
+            </ul>
+        </nav>
+    </header>
+    <main class="min-h-screen flex flex-col gap-4">
+        <section class="flex flex-col gap-5 py-3 px-2" id="Inventaire">
+            <h2>Inventaire</h2>
+            <div class="grid grid-cols-3 gap-5">
+                <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="references">
+                    <h3 class="text-[#b9e8c1]">Références</h3>
+                    <p class="text-[#e8f1ea] text-4xl">12</p>
+                </div>
+                <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="unites-en-stock">
+                    <h3 class="text-[#b9e8c1]">Unités en stock</h3>
+                    <p class="text-[#e8f1ea] text-4xl">248</p>
+                </div>
+                <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="valeur-totale">
+                    <h3 class="text-[#b9e8c1]">Valeur totale</h3>
+                    <p class="text-[#e8f1ea] text-4xl">18 450 DH</p>
+                </div>
+            </div>
+        </section>
+        <section class="grid grid-cols-5 px-2 gap-4" id="rechercher">
+            <div class="flex flex-col gap-2 col-span-2 w-full bg-whit-500">
+                <label class="text-[#b9e8c1]" for="input-rechercher">Rechercher</label>
+                <input class="rounded-xl p-2 border-1 border-[#243a2c]" type="text" id="input-rechercher" placeholder="Nom commun ou scientifique">
+            </div>
+            <div class="flex flex-col gap-2">
+                <label class="text-[#b9e8c1]" for="categorie">Catégorie</label>
+                <select class="bg-[#0f1a14] p-2 border-1 border-[#243a2c] rounded-xl" id="categorie">
+                    <option value="toutes">Toutes</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Succulent">Succulent</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+            </div>
+            <div class="flex flex-col gap-2">
+                <label class="text-[#b9e8c1]" for="sort">Trier par</label>
+                <select class="bg-[#0f1a14] p-2 border-1 border-[#243a2c] rounded-xl"  id="sort">
+                    <option value="name"> Name A-Z</option>
+                    <option value="name">Name Z-A</option>
+                    <option value="price">Prix (croissant)</option>
+                    <option value="price">Prix (décroissant)</option>
+                    <option value="stock">quantité en stock</option>
+                </select>
+            </div>
+            <button class="w-auto mt-7 bg-[#7bd389] text-[#0b1a10] rounded-2xl">+ Ajouter une plante</button>
+        </section>
+        <section id=""></section>
+    </main>
+    <footer class="pt-2 border-t-1 border-[#243a2c]">
+        <p class="text-center text-sm text-[#b9e8c1]">develope by @whoknows</p>
+    </footer>
 </body>
 </html>
