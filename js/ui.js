@@ -1,0 +1,26 @@
+// function displayig card
+export function renderPlants(targetElement, plantes) {
+    targetElement.innerHTML = "";
+  plantes.forEach((plante) => {
+    const planteCard = `<div class="rounded-xl border-1 px-1 flex flex-col gap-3" id="palnte-card" data-id="${plante.id}">
+                <img class="w-full h-30 p-2 rounded-xl object-fill" src="${plante.image}" alt="plante image">
+                <div class="sm:flex sm:justify-between " id="palnte-info">
+                    <div class="px-2">
+                        <h4 class="font-bold text-xl">${plante.name}</h4>
+                        <p class="text-xs italic">${plante.scientificName}</p>
+                    </div>
+                    <p class="sm:px-1 text-sm px-2 py-1 rounded-2xl self-center bg-[#1f3a2a]" id="category">${plante.category}</p>
+                </div>
+                <div class="flex justify-between px-2">
+                    <p>${plante.quantity} unités</p>
+                    <p>${plante.price} DH</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-1  text-sm sm:text-md">
+                    <button class="border border-[#7bd389] px-2 py-1 rounded-xl">Modifier</button>
+                    <button class="border border-[#ff8a80] px-2 py-1 text-[#ff8a80] rounded-xl">Supprimer</button>
+                </div>
+            </div>`;
+    targetElement.insertAdjacentHTML("beforeend", planteCard);
+  });
+}
+critique

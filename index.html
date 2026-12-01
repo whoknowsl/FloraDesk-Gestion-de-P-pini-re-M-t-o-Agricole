@@ -66,9 +66,9 @@
                     <option value="stock">quantité en stock</option>
                 </select>
             </div>
-            <button class="w-auto mt-7 bg-[#7bd389] text-[#0b1a10] rounded-2xl p-2 cursor-pointer">+ Ajouter une plante</button>
+            <button class="w-auto mt-7 bg-[#7bd389] text-[#0b1a10] rounded-2xl p-2 cursor-pointer" id="open-form">+ Ajouter une plante</button>
         </section>
-        <section class="grid grid-cols-2 py-4 px-2 gap-3 sm:grid-cols-3" id="plants-list">
+        <section class="grid grid-cols-1 py-4 px-2 gap-3 lg:grid-cols-4 md:grid-cols-2" id="inventaire-list">
             <div class="rounded-xl border-1 px-1 flex flex-col gap-3" id="palnte-card">
                 <img class="w-full h-30 p-2 rounded-xl object-fill" src="image.png" alt="plante image">
                 <div class="sm:flex sm:justify-between " id="palnte-info">
@@ -124,10 +124,10 @@
                 </div>
             </div>
         </section>
-        <form class=" hidden grid grid-cols-2 gap-5 bg-[#16251c] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <form id="plante-form" class=" hidden grid grid-cols-2 gap-5 bg-[#16251c] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             <div class="col-span-2 flex items-center justify-between p-2" id="header">
                 <h1 class="text-2xl">Ajouter une plante</h1>
-                <span class="w-10 h-10 border border-[#243a2c] flex items-center justify-center rounded-md"><i class="fa-solid fa-xmark text-sm"></i></span>
+                <span id="close-form" class="w-10 h-10 border border-[#243a2c] flex items-center justify-center rounded-md"><i class="fa-solid fa-xmark text-sm"></i></span>
             </div>
             <div class="flex flex-col col-span-2 gap-1 px-2">
                 <label for="plante-name">Nom</label>
