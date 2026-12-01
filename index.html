@@ -26,17 +26,17 @@
         <section class="flex flex-col gap-5 py-3 px-2" id="Inventaire">
             <h2>Inventaire</h2>
             <div class="grid grid-cols-3 gap-5">
-                <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="references">
+                <div class="bg-[#16251c] px-4 py-3 rounded-2xl">
                     <h3 class="text-[#b9e8c1] sm:text-xl text-sm">Références</h3>
-                    <p class="text-[#e8f1ea] sm:text-4xl">12</p>
+                    <p id="references" class="text-[#e8f1ea] sm:text-4xl"></p>
                 </div>
-                <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="unites-en-stock">
+                <div class="bg-[#16251c] px-4 py-3 rounded-2xl">
                     <h3 class="text-[#b9e8c1] sm:text-xl text-sm">Unités en stock</h3>
-                    <p class="text-[#e8f1ea] sm:text-4xl">248</p>
+                    <p id="unites-en-stock" class="text-[#e8f1ea] sm:text-4xl"></p>
                 </div>
                 <div class="bg-[#16251c] px-4 py-3 rounded-2xl" id="valeur-totale">
                     <h3 class="text-[#b9e8c1] sm:text-xl text-sm">Valeur totale</h3>
-                    <p class="text-[#e8f1ea] sm:text-4xl">18 450 DH</p>
+                    <p id="total-prices" class="text-[#e8f1ea] sm:text-4xl"></p>
                 </div>
             </div>
         </section>
@@ -78,6 +78,7 @@
             <div class="flex flex-col col-span-2 gap-1 px-2">
                 <label for="plante-name">Nom</label>
                 <input class="rounded-xl p-2 border-1 border-[#243a2c]" type="text" id="plante-name" placeholder="Ex.Lavande">
+                <p class="errors text-red-500" id="message-error-name"></p>
             </div>
             <div class="flex flex-col px-2">
                 <label for="form-categorie">Categorie</label>
