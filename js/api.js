@@ -6,7 +6,8 @@ export async function loadPlants() {
       throw new Error(`HTTP error: ${response.status}`);
     }
     const data = await response.json();
-    const plants = localStorage.setItem("data",JSON.stringify(data));
+    console.log(data.plants);
+    const plants = localStorage.setItem("data",JSON.stringify(data.plants));
   return data;
   } catch (error) {
     console.log(error.message);

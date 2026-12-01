@@ -1,6 +1,6 @@
 // function displayig card
 export function renderPlants(targetElement, plantes) {
-  // targetElement.innerHTML = "";
+  targetElement.innerHTML = "";
   plantes.forEach((plante) => {
     const planteCard = `<div class="rounded-xl border-1 px-1 flex flex-col gap-3" id="palnte-card" data-id="${plante.id}">
                 <img class="w-full h-30 p-2 rounded-xl object-fill" src="${plante.image}" alt="plante image">
