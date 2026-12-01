@@ -1,6 +1,6 @@
 // function displayig card
 export function renderPlants(targetElement, plantes) {
-    targetElement.innerHTML = "";
+  // targetElement.innerHTML = "";
   plantes.forEach((plante) => {
     const planteCard = `<div class="rounded-xl border-1 px-1 flex flex-col gap-3" id="palnte-card" data-id="${plante.id}">
                 <img class="w-full h-30 p-2 rounded-xl object-fill" src="${plante.image}" alt="plante image">
@@ -9,7 +9,10 @@ export function renderPlants(targetElement, plantes) {
                         <h4 class="font-bold text-xl">${plante.name}</h4>
                         <p class="text-xs italic">${plante.scientificName}</p>
                     </div>
-                    <p class="sm:px-1 text-sm px-2 py-1 rounded-2xl self-center bg-[#1f3a2a]" id="category">${plante.category}</p>
+                     <div class="flex items-center gap-4">
+                        <p class="${plante.quantity >= 5 ? "hidden" : ""} bg-[#8a6d1f] text-[#2b1d00] font-bold p-1 rounded-2xl" id="stock-alert">Stock critique</p>
+                        <p class="sm:px-1 text-sm px-2 py-1 rounded-2xl self-center bg-[#1f3a2a]" id="category">${plante.id}</p>
+                    </div>
                 </div>
                 <div class="flex justify-between px-2">
                     <p>${plante.quantity} unités</p>
@@ -23,4 +26,3 @@ export function renderPlants(targetElement, plantes) {
     targetElement.insertAdjacentHTML("beforeend", planteCard);
   });
 }
-critique
