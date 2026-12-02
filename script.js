@@ -14,32 +14,48 @@ const closeForm = document.querySelector("#close-form");
 const inventaireList = document.querySelector("#inventaire-list");
 const annulerFormBtn = document.querySelector("#annuler-form-btn");
 const planteName = document.querySelector("#plante-name");
+const formExposition = document.querySelector("#form-exposition");
+const formCategorie = document.querySelector("#form-categorie");
 const formeQuantite = document.querySelector("#forme-quantite");
+const submitFormBtn = document.querySelector("#submit-form-btn");
 const formePrice = document.querySelector("#forme-price");
 const formImgUrl = document.querySelector("#form-imgUrl");
 const messageErrors = document.querySelectorAll(".errors");
 const messageErrorName = document.querySelector("#message-error-name");
 const messageErrorQuantite = document.querySelector("#message-error-quantite");
 const messageErrorPrice = document.querySelector("#message-error-price");
-const messageErrorImgUrl = document.querySelector("#message-error-imgUrl");
 const referencesElements = document.querySelector("#references");
 const UnitesEnStockElement = document.querySelector("#unites-en-stock");
 const totalPrices = document.querySelector("#total-prices");
+// editingId
+let editingId = null;
 //getting the data from localStorage
 const plants = JSON.parse(localStorage.getItem("data"));
 loadPlants();
 renderPlants(inventaireList, plants);
 calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
-console.log(plants);
 //add event lisntener
 btnOpenForm.addEventListener("click", () => {
   planteForm.classList.toggle("hidden");
 });
 closeForm.addEventListener("click", () => {
   planteForm.classList.toggle("hidden");
+  planteForm.reset();
 });
 annulerFormBtn.addEventListener("click", () => {
   planteForm.classList.toggle("hidden");
+  planteForm.reset();
+});
+inventaireList.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const card = btn.closest(".plante-card");
+  if (btn.dataset.action === "edit") {
+    editingId = card.dataset.id;
+    openEditeForm(editingId);
+  } else if (btn.dataset.action === "delete") {
+    deletePlante(card.dataset.id, renderPlants);
+  }
 });
 planteForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -54,13 +70,32 @@ planteForm.addEventListener("submit", (e) => {
   });
   if (hasError) {
     return;
+  }
+  if (editingId) {
+    modifierPlant(editingId);
   } else {
     addPlant();
-    planteForm.reset();
   }
 });
+submitFormBtn.addEventListener("submit", () => {
+  planteForm.reset();
+});
+//open form when click on modifer
+function openEditeForm(id) {
+  const planetInfo = plants.find((plant) => plant.id == id);
+  if (planetInfo) {
+    planteForm.classList.toggle("hidden");
+    planteName.value = planetInfo.name;
+    formeQuantite.value = planetInfo.quantity;
+    formePrice.value = planetInfo.price;
+    formImgUrl.value = planetInfo.image;
+    formCategorie.value = planetInfo.category;
+    formExposition.value = planetInfo.exposition;
+    submitFormBtn.textContent = "Confirme";
+  }
+}
 // CRUD operation of index html
-async function addPlant() {
+function addPlant() {
   const id = Date.now();
   const name = document.querySelector("#plante-name").value;
   const category = document.querySelector("#form-categorie").value;
@@ -82,5 +117,28 @@ async function addPlant() {
   renderPlants(inventaireList, plants);
   calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
   planteForm.classList.toggle("hidden");
+  planteForm.reset();
+}
+function modifierPlant(id) {
+  const targetPlant = plants.find((plant) => plant.id == id);
+  console.log(targetPlant);
+  targetPlant.name = planteName.value;
+  targetPlant.category = formCategorie.value;
+  targetPlant.exposition = formExposition.value;
+  targetPlant.price = formePrice.value;
+  targetPlant.quantity = formeQuantite.value;
+  targetPlant.image = formImgUrl.value;
+  planteForm.classList.toggle("hidden");
+  planteForm.reset();
+  localStorage.setItem("data", JSON.stringify(plants));
+  renderPlants(inventaireList, plants);
+  calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
+}
+function deletePlante(id) {
+  const targetPLant = plants.findIndex((plant) => plant.id == id);
+  plants.splice(targetPLant, 1);
+  localStorage.setItem("data", JSON.stringify(plants));
+  renderPlants(inventaireList, plants);
+  calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
 }
 //

@@ -8,7 +8,6 @@ export function calculateKpis(array, refernce, totalUnits, totalValue) {
     (sum, plante) => sum + Number(plante.price),
     0,
   );
-  console.log(numberRefernce);
   refernce.textContent = numberRefernce.length;
   totalUnits.textContent = numberUnitsInStock;
   totalValue.textContent = ` ${totalValuer} DH`;
