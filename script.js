@@ -29,17 +29,18 @@ const messageErrorPrice = document.querySelector("#message-error-price");
 const referencesElements = document.querySelector("#references");
 const UnitesEnStockElement = document.querySelector("#unites-en-stock");
 const totalPrices = document.querySelector("#total-prices");
+const inputRechercher = document.querySelector("#input-rechercher");
 // editingId
 let editingId = null;
 let deletingId = null;
 //getting the data from localStorage
-const plants = JSON.parse(localStorage.getItem("data"));
+const plants = JSON.parse(localStorage.getItem("data")) || [];
 loadPlants();
 renderPlants(inventaireList, plants);
 calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
 //add event lisntener
 btnOpenForm.addEventListener("click", () => {
-  planteForm.classList.toggle("hidden");
+  planteForm.classList.remove("hidden");
 });
 closeForm.addEventListener("click", () => {
   planteForm.classList.toggle("hidden");
@@ -58,7 +59,6 @@ inventaireList.addEventListener("click", (e) => {
     openEditeForm(editingId);
   } else if (btn.dataset.action === "delete") {
     deletingId = card.dataset.id;
-    deleteModal.classList.remove("hidden");
   }
 });
 confirmDelete.addEventListener("click", () => {
@@ -136,8 +136,9 @@ function modifierPlant(id) {
   targetPlant.price = formePrice.value;
   targetPlant.quantity = formeQuantite.value;
   targetPlant.image = formImgUrl.value;
-  planteForm.classList.toggle("hidden");
+  planteForm.classList.add("hidden");
   planteForm.reset();
+  editingId = null;
   localStorage.setItem("data", JSON.stringify(plants));
   renderPlants(inventaireList, plants);
   calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
@@ -152,3 +153,10 @@ function deletePlante(id) {
   deleteModal.classList.add("hidden");
 }
 //
+inputRechercher.addEventListener("input", (e) => {
+  let recherch = e.target.value;
+  const filterdPlants = plants.filter((plant) =>
+    plant.name.toLowerCase().includes(recherch.toLowerCase()),
+  );
+  renderPlants(inventaireList, filterdPlants);
+});
