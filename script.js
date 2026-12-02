@@ -10,9 +10,11 @@ import { calculateKpis } from "./js/kpi.js";
 // calling the element from html
 const btnOpenForm = document.querySelector("#open-form");
 const planteForm = document.querySelector("#plante-form");
+const deleteModal = document.querySelector("#delete-modal");
 const closeForm = document.querySelector("#close-form");
 const inventaireList = document.querySelector("#inventaire-list");
 const annulerFormBtn = document.querySelector("#annuler-form-btn");
+const confirmDelete = document.querySelector("#confirm-delete");
 const planteName = document.querySelector("#plante-name");
 const formExposition = document.querySelector("#form-exposition");
 const formCategorie = document.querySelector("#form-categorie");
@@ -29,6 +31,7 @@ const UnitesEnStockElement = document.querySelector("#unites-en-stock");
 const totalPrices = document.querySelector("#total-prices");
 // editingId
 let editingId = null;
+let deletingId = null;
 //getting the data from localStorage
 const plants = JSON.parse(localStorage.getItem("data"));
 loadPlants();
@@ -54,8 +57,13 @@ inventaireList.addEventListener("click", (e) => {
     editingId = card.dataset.id;
     openEditeForm(editingId);
   } else if (btn.dataset.action === "delete") {
-    deletePlante(card.dataset.id, renderPlants);
+    deletingId = card.dataset.id;
+    deleteModal.classList.remove("hidden");
   }
+});
+confirmDelete.addEventListener("click", () => {
+  deletePlante(deletingId);
+  deletingId = null;
 });
 planteForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -136,9 +144,11 @@ function modifierPlant(id) {
 }
 function deletePlante(id) {
   const targetPLant = plants.findIndex((plant) => plant.id == id);
+  if (targetPLant == -1) return;
   plants.splice(targetPLant, 1);
   localStorage.setItem("data", JSON.stringify(plants));
   renderPlants(inventaireList, plants);
   calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
+  deleteModal.classList.add("hidden");
 }
 //
