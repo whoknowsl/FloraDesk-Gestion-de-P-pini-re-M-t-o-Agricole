@@ -1,5 +1,5 @@
 export function calculateKpis(array, refernce, totalUnits, totalValue) {
-  const numberRefernce = array.filter((plante) => plante.quantity > 0);
+  const numberRefernce = array.filter((plante) => plante.quantity > 1);
   const numberUnitsInStock = array.reduce(
     (sum, plante) => sum + Number(plante.quantity),
     0,

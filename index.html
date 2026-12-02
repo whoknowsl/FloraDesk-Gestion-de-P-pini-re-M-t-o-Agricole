@@ -83,7 +83,6 @@
             <div class="flex flex-col px-2">
                 <label for="form-categorie">Categorie</label>
                  <select class="bg-[#0f1a14] p-2 border-1 border-[#243a2c] rounded-xl" id="form-categorie">
-                    <option value="toutes">Toutes</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Succulent">Succulent</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
@@ -105,17 +104,20 @@
             <div class="px-2 flex flex-col gap-1">
                 <label for="forme-quantite">Quantité</label>
                 <input class="rounded-xl p-2 border-1 border-[#243a2c]"  type="text" id="forme-quantite">
+                <p class="errors text-red-500" id="message-error-quantite"></p>
             </div>
               <div class="px-2 flex flex-col gap-1">
                 <label for="forme-price">Prix unitaire (DH)</label>
                 <input class="rounded-xl p-2 border-1 border-[#243a2c]"  type="text" id="forme-price" placeholder="25.00">
+                <p class="errors text-red-500" id="message-error-price"></p>
             </div>
             <div class="col-span-2 flex flex-col gap-1 px-2">
                 <label for="form-imgUrl">URL de l'image (optionnel)</label>
                 <input class="rounded-xl p-2 border-1 border-[#243a2c]" type="text" id="form-imgUrl" placeholder="https://..">
+                <p class="errors text-red-500" id="message-error-imgUrl"></p>
             </div>
             <div class="col-span-2 flex justify-end gap-3 p-3">
-                <button class="" type="reset">Annuler</button>
+                <button id="annuler-form-btn" type="reset">Annuler</button>
                 <button id="submit-form-btn" class="bg-[#7bd389] text-[#0b1a10] rounded-2xl p-2 cursor-pointer" type="submit">Enregistrer</button>
             </div>
         </form>
