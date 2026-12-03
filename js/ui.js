@@ -26,12 +26,10 @@ export function renderPlants(targetElement, plantes) {
     targetElement.insertAdjacentHTML("beforeend", planteCard);
   });
 }
-
 export function messageEmptyList(targetElement, plants) {
- 
   if (plants.length == 0) {
     targetElement.innerHTML = "";
-    const message = `<p>Theres no plant in the lists</p>`;
+    const message = `<div class ="flex flex-col items center justify-center gap-3"><img class ="w-full rounded-xl" src="/imgs/image-no-data-found.png"><h1 class="font-bold text-4xl text-center">No Resault</h1><p class = "text-center">Your collection list is empty</p></div>`;
     targetElement.insertAdjacentHTML("beforeend", message);
   }
 }
