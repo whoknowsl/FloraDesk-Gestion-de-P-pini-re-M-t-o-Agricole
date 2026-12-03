@@ -33,3 +33,43 @@ export function messageEmptyList(targetElement, plants) {
     targetElement.insertAdjacentHTML("beforeend", message);
   }
 }
+// display meteo information
+export function displayMeteo(city, data, targetElement) {
+  const currentWeather = {
+    temperature: data.current.temperature_2m,
+    vent: data.current.wind_speed_10m,
+    precipitation: data.current.precipitation,
+  };
+  const unitsUtilisable = {
+    temperature: data.current_units.temperature_2m,
+    vent: data.current_units.wind_speed_10m,
+    precipitation: data.current_units.precipitation,
+  };
+  targetElement.innerHTML = "";
+  const cardMeteo = `<div
+          class="bg-[#16251c] px-4 py-3 rounded-2xl flex flex-col gap-3 border-1 border-[#243a2c]"
+          id="meteo-info-data"
+        >
+          <p id="city-text" class="text-[#b9e8c1]">${city}, maintenant</p>
+          <p id="temperature-text" class="text-[70px] font-bold">${currentWeather.temperature} ${unitsUtilisable.temperature}</p>
+          <p
+            class="bg-[#2f4b39] text-[#b9e8c1] self-start px-2 py-1 rounded-xl"
+           id="">
+            Ciel dégagé
+          </p>
+        </div>
+        <div
+          class="bg-[#16251c] px-4 py-4 rounded-2xl border-1 border-[#243a2c] flex flex-col justify-between"
+        >
+          <div>
+            <p class="text-[#b9e8c1]">Vent</p>
+            <p id="vent-text" class="font-bold text-[30px]">${currentWeather.vent} ${unitsUtilisable.vent}</p>
+          </div>
+          <div>
+            <p class="text-[#b9e8c1]">Précipitations</p>
+            <p  id="precipitation-text" class="font-bold text-[30px]">${currentWeather.precipitation} ${unitsUtilisable.precipitation}</p>
+          </div>
+        </div>`;
+
+  targetElement.insertAdjacentHTML("beforeend", cardMeteo);
+}

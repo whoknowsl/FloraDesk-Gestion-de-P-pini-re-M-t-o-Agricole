@@ -11,6 +11,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+    <script type="module" src="/js/meteo.js"></script>
   </head>
   <body class="bg-[#0f1a14] text-[#e8f1ea]">
     <header
@@ -31,7 +32,7 @@
     </header>
     <main class="min-h-screen flex flex-col gap-3 py-3 px-2">
       <h1 class="text-4xl">Météo de la pépinière</h1>
-      <section class="grid grid-cols-3 gap-4" id="rechercher">
+      <section class="grid grid-cols-4 gap-4" id="rechercher">
         <div class="flex flex-col col-span-2 gap-2">
           <label class="text-[#b9e8c1]" for="input-ville"
             >Ou saisir une ville</label
@@ -43,7 +44,25 @@
             placeholder="Ex. Safi"
           />
         </div>
-        <button class="mt-7 bg-[#7bd389] text-[#0b1a10] rounded-2xl p-2 font-semibold cursor-pointer">
+        <div class="flex flex-col gap-2">
+          <label class="text-[#b9e8c1]" for="citys">Villes</label>
+          <select class="p-2 rounded-xl bg-[#0f1a14] flex items-center" id="citys">
+            <option value="Rabat">Rabat</option>
+            <option value="Youssoufia">Youssoufia</option>
+            <option value="Nador">Nador</option>
+            <option value="Safi">Safi</option>
+            <option value="Casablanca">Casablanca</option>
+            <option value="Agadir">Agadir</option>
+            <option value="Marrakech">Marrakech</option>
+            <option value="Meknès">Meknès</option>
+          </select>
+        </div>
+
+        <button
+          class="mt-7 bg-[#7bd389] text-[#0b1a10] rounded-2xl p-2 font-semibold cursor-pointer"
+          id="btn-display-weather"
+          type="button"
+        >
           Afficher la meteo
         </button>
       </section>
@@ -52,10 +71,11 @@
           class="bg-[#16251c] px-4 py-3 rounded-2xl flex flex-col gap-3 border-1 border-[#243a2c]"
           id="meteo-info-data"
         >
-          <p class="text-[#b9e8c1]">Casablanca, maintenant</p>
-          <p class="text-[70px] font-bold">24 °C</p>
+          <p id="city-text" class="text-[#b9e8c1]">Casablanca, maintenant</p>
+          <p id="temperature-text" class="text-[70px] font-bold">24 °C</p>
           <p
             class="bg-[#2f4b39] text-[#b9e8c1] self-start px-2 py-1 rounded-xl"
+            id=""
           >
             Ciel dégagé
           </p>
@@ -65,11 +85,11 @@
         >
           <div>
             <p class="text-[#b9e8c1]">Vent</p>
-            <p class="font-bold text-[30px]">14 km/h</p>
+            <p id="vent-text" class="font-bold text-[30px]">14 km/h</p>
           </div>
           <div>
             <p class="text-[#b9e8c1]">Précipitations</p>
-            <p class="font-bold text-[30px]">0 mm</p>
+            <p id="precipitation-text" class="font-bold text-[30px]">0 mm</p>
           </div>
         </div>
       </section>
