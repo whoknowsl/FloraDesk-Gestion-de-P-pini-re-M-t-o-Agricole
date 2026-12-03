@@ -30,6 +30,8 @@ const referencesElements = document.querySelector("#references");
 const UnitesEnStockElement = document.querySelector("#unites-en-stock");
 const totalPrices = document.querySelector("#total-prices");
 const inputRechercher = document.querySelector("#input-rechercher");
+const selecteCategorie = document.querySelector("#categorie");
+const selectedSort = document.querySelector("#sort");
 // editingId
 let editingId = null;
 let deletingId = null;
@@ -159,4 +161,35 @@ inputRechercher.addEventListener("input", (e) => {
     plant.name.toLowerCase().includes(recherch.toLowerCase()),
   );
   renderPlants(inventaireList, filterdPlants);
+});
+selecteCategorie.addEventListener("change", (e) => {
+  let categoryType = e.target.value;
+  console.log(categoryType);
+  if (categoryType == "toutes") {
+    renderPlants(inventaireList, plants);
+  } else {
+    const filterdPlants = plants.filter(
+      (plant) => plant.category == categoryType,
+    );
+    renderPlants(inventaireList, filterdPlants);
+  }
+});
+selectedSort.addEventListener("change", (e) => {
+  const typeOrder = e.target.value;
+  if (typeOrder == "a") {
+    const orderedPlants = plants.sort((a, b) => a.name.localeCompare(b.name));
+    renderPlants(inventaireList, orderedPlants);
+  } else if (typeOrder == "z") {
+    const orderedPlants = plants.sort((a, b) => b.name.localeCompare(a.name));
+    renderPlants(inventaireList, orderedPlants);
+  } else if (typeOrder == "highPrice") {
+    const orderedPlants = plants.sort((a, b) => a.price - b.price);
+    renderPlants(inventaireList, orderedPlants);
+  } else if (typeOrder == "lowestprice") {
+    const orderedPlants = plants.sort((a, b) => b.price - a.price);
+    renderPlants(inventaireList, orderedPlants);
+  } else if (typeOrder == "stock") {
+    const orderedPlants = plants.sort((a, b) => b.quantity - a.quantity);
+    renderPlants(inventaireList, orderedPlants);
+  }
 });
