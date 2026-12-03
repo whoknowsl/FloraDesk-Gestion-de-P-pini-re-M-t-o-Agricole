@@ -46,7 +46,10 @@
         </div>
         <div class="flex flex-col gap-2">
           <label class="text-[#b9e8c1]" for="citys">Villes</label>
-          <select class="p-2 rounded-xl bg-[#0f1a14] flex items-center" id="citys">
+          <select
+            class="p-2 rounded-xl bg-[#0f1a14] flex items-center"
+            id="citys"
+          >
             <option value="Rabat">Rabat</option>
             <option value="Youssoufia">Youssoufia</option>
             <option value="Nador">Nador</option>
@@ -66,33 +69,7 @@
           Afficher la meteo
         </button>
       </section>
-      <section class="grid grid-cols-2 gap-3" id="meteo-data-card">
-        <div
-          class="bg-[#16251c] px-4 py-3 rounded-2xl flex flex-col gap-3 border-1 border-[#243a2c]"
-          id="meteo-info-data"
-        >
-          <p id="city-text" class="text-[#b9e8c1]">Casablanca, maintenant</p>
-          <p id="temperature-text" class="text-[70px] font-bold">24 °C</p>
-          <p
-            class="bg-[#2f4b39] text-[#b9e8c1] self-start px-2 py-1 rounded-xl"
-            id=""
-          >
-            Ciel dégagé
-          </p>
-        </div>
-        <div
-          class="bg-[#16251c] px-4 py-4 rounded-2xl border-1 border-[#243a2c] flex flex-col justify-between"
-        >
-          <div>
-            <p class="text-[#b9e8c1]">Vent</p>
-            <p id="vent-text" class="font-bold text-[30px]">14 km/h</p>
-          </div>
-          <div>
-            <p class="text-[#b9e8c1]">Précipitations</p>
-            <p id="precipitation-text" class="font-bold text-[30px]">0 mm</p>
-          </div>
-        </div>
-      </section>
+      <section class="grid grid-cols-2 gap-3" id="meteo-data-card"></section>
     </main>
     <footer class="pt-2 border-t-1 border-[#243a2c]">
       <p class="text-center text-sm text-[#b9e8c1]">develope by @whoknows</p>

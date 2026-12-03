@@ -1,3 +1,44 @@
+function displayTempMessage(value) {
+  let warningMessage = null;
+  let iconWeather = null;
+  if (value <= 26 && value > 20) {
+    warningMessage =
+      " Il fait un grand soleil aujourd'hui ! N'oublie pas de prendre tes lunettes de soleil.";
+    iconWeather = `<i class="fa-solid fa-sun"></i>`;
+  } else if (value <= 20 && value > 10) {
+    warningMessage =
+      "Le temps est agréable et calme aujourd'hui. C'est une journée idéale pour sortir !";
+    iconWeather = `<i class="fa-solid fa-cloud-sun"></i>`;
+  } else {
+    warningMessage =
+      "Il fait plutôt froid dehors aujourd'hui ! N'oublie pas de bien te couvrir et de mettre un manteau chaud avant de sortir.";
+    iconWeather = `<i class="fa-solid fa-igloo"></i>`;
+  }
+  return { warningMessage, iconWeather };
+}
+function displayWindMessage(value) {
+  let warningMessage = null;
+  let iconWeather = null;
+  if (value >= 30) {
+    warningMessage =
+      "Il y a beaucoup de vent aujourd'hui ! Fais attention en sortant.";
+    iconWeather = `<i class="fa-solid fa-wind"></i> `;
+  } else {
+    warningMessage =
+      "Le temps est agréable et calme aujourd'hui. C'est une journée idéale pour sortir !";
+  }
+  return { warningMessage, iconWeather };
+}
+function displayRainMessage(value) {
+  let warningMessage = null;
+  let iconWeather = null;
+  if (value > 0) {
+    warningMessage =
+      "Il pleut aujourd'hui ! N'oublie pas de prendre ton parapluie avant de sortir.";
+    iconWeather = `<i class="fa-solid fa-cloud-rain"></i>`;
+  }
+  return { warningMessage, iconWeather };
+}
 // function displayig card
 export function renderPlants(targetElement, plantes) {
   targetElement.innerHTML = "";
@@ -45,29 +86,54 @@ export function displayMeteo(city, data, targetElement) {
     vent: data.current_units.wind_speed_10m,
     precipitation: data.current_units.precipitation,
   };
+  const temperatureMessage = displayTempMessage(
+    currentWeather.temperature,
+  ).warningMessage;
+  const temperatureIcone = displayTempMessage(
+    currentWeather.temperature,
+  ).iconWeather;
+  const windMessage = displayWindMessage(currentWeather.vent).warningMessage;
+  const windIcone = displayWindMessage(currentWeather.vent).iconWeather;
+  const rainMessage = displayRainMessage(
+    currentWeather.precipitation,
+  ).warningMessage;
+  const rainIcone = displayRainMessage(
+    currentWeather.precipitation,
+  ).iconWeather;
   targetElement.innerHTML = "";
   const cardMeteo = `<div
           class="bg-[#16251c] px-4 py-3 rounded-2xl flex flex-col gap-3 border-1 border-[#243a2c]"
           id="meteo-info-data"
         >
           <p id="city-text" class="text-[#b9e8c1]">${city}, maintenant</p>
-          <p id="temperature-text" class="text-[70px] font-bold">${currentWeather.temperature} ${unitsUtilisable.temperature}</p>
+          <p id="temperature-text" class="text-[70px] font-bold">${currentWeather.temperature} ${unitsUtilisable.temperature}     ${temperatureIcone == null ? "" : temperatureIcone}</p>
           <p
             class="bg-[#2f4b39] text-[#b9e8c1] self-start px-2 py-1 rounded-xl"
-           id="">
-            Ciel dégagé
+             id="warning-message">
+            ${temperatureMessage == null ? "" : temperatureMessage} 
           </p>
+          
         </div>
         <div
           class="bg-[#16251c] px-4 py-4 rounded-2xl border-1 border-[#243a2c] flex flex-col justify-between"
         >
           <div>
             <p class="text-[#b9e8c1]">Vent</p>
-            <p id="vent-text" class="font-bold text-[30px]">${currentWeather.vent} ${unitsUtilisable.vent}</p>
+            <p id="vent-text" class="font-bold text-[30px]">${currentWeather.vent} ${unitsUtilisable.vent}    ${windIcone == null ? "" : windIcone}</p>
+            <p
+            class="bg-[#2f4b39] text-[#b9e8c1] self-start px-2 py-1 rounded-xl"
+             id="warning-message">
+            ${windMessage == null ? "" : windMessage} 
+          </p>
           </div>
           <div>
             <p class="text-[#b9e8c1]">Précipitations</p>
-            <p  id="precipitation-text" class="font-bold text-[30px]">${currentWeather.precipitation} ${unitsUtilisable.precipitation}</p>
+            <p  id="precipitation-text" class="font-bold text-[30px]">${currentWeather.precipitation} ${unitsUtilisable.precipitation}      ${rainIcone == null ? "" : rainIcone}</p>
+            <p
+            class="bg-[#2f4b39] text-[#b9e8c1] self-start px-2 py-1 rounded-xl"
+             id="warning-message">
+            ${rainMessage == null ? "" : rainMessage} 
+          </p>
           </div>
         </div>`;
 
