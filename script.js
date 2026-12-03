@@ -1,5 +1,5 @@
 // importing the functions touse them in the this file
-import { renderPlants } from "./js/ui.js";
+import { renderPlants, messageEmptyList } from "./js/ui.js";
 import { loadPlants } from "./js/api.js";
 import {
   validateName,
@@ -39,6 +39,8 @@ let deletingId = null;
 const plants = JSON.parse(localStorage.getItem("data")) || [];
 loadPlants();
 renderPlants(inventaireList, plants);
+messageEmptyList(inventaireList, plants);
+// messageEmptyList()
 calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
 //add event lisntener
 btnOpenForm.addEventListener("click", () => {
@@ -61,6 +63,7 @@ inventaireList.addEventListener("click", (e) => {
     openEditeForm(editingId);
   } else if (btn.dataset.action === "delete") {
     deletingId = card.dataset.id;
+    deleteModal.classList.remove("hidden");
   }
 });
 confirmDelete.addEventListener("click", () => {
@@ -151,6 +154,7 @@ function deletePlante(id) {
   plants.splice(targetPLant, 1);
   localStorage.setItem("data", JSON.stringify(plants));
   renderPlants(inventaireList, plants);
+  messageEmptyList(inventaireList, plants);
   calculateKpis(plants, referencesElements, UnitesEnStockElement, totalPrices);
   deleteModal.classList.add("hidden");
 }
@@ -161,17 +165,20 @@ inputRechercher.addEventListener("input", (e) => {
     plant.name.toLowerCase().includes(recherch.toLowerCase()),
   );
   renderPlants(inventaireList, filterdPlants);
+  messageEmptyList(inventaireList, filterdPlants);
 });
 selecteCategorie.addEventListener("change", (e) => {
   let categoryType = e.target.value;
   console.log(categoryType);
   if (categoryType == "toutes") {
     renderPlants(inventaireList, plants);
+    messageEmptyList(inventaireList, plants);
   } else {
     const filterdPlants = plants.filter(
       (plant) => plant.category == categoryType,
     );
     renderPlants(inventaireList, filterdPlants);
+    messageEmptyList(inventaireList, filterdPlants);
   }
 });
 selectedSort.addEventListener("change", (e) => {
@@ -179,17 +186,22 @@ selectedSort.addEventListener("change", (e) => {
   if (typeOrder == "a") {
     const orderedPlants = plants.sort((a, b) => a.name.localeCompare(b.name));
     renderPlants(inventaireList, orderedPlants);
+    messageEmptyList(inventaireList, orderedPlants);
   } else if (typeOrder == "z") {
     const orderedPlants = plants.sort((a, b) => b.name.localeCompare(a.name));
     renderPlants(inventaireList, orderedPlants);
+    messageEmptyList(inventaireList, orderedPlants);
   } else if (typeOrder == "highPrice") {
     const orderedPlants = plants.sort((a, b) => a.price - b.price);
     renderPlants(inventaireList, orderedPlants);
+    messageEmptyList(inventaireList, orderedPlants);
   } else if (typeOrder == "lowestprice") {
     const orderedPlants = plants.sort((a, b) => b.price - a.price);
     renderPlants(inventaireList, orderedPlants);
+    messageEmptyList(inventaireList, orderedPlants);
   } else if (typeOrder == "stock") {
     const orderedPlants = plants.sort((a, b) => b.quantity - a.quantity);
     renderPlants(inventaireList, orderedPlants);
+    messageEmptyList(inventaireList, orderedPlants);
   }
 });

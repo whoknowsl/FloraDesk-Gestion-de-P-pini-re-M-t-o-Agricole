@@ -26,3 +26,12 @@ export function renderPlants(targetElement, plantes) {
     targetElement.insertAdjacentHTML("beforeend", planteCard);
   });
 }
+
+export function messageEmptyList(targetElement, plants) {
+ 
+  if (plants.length == 0) {
+    targetElement.innerHTML = "";
+    const message = `<p>Theres no plant in the lists</p>`;
+    targetElement.insertAdjacentHTML("beforeend", message);
+  }
+}
