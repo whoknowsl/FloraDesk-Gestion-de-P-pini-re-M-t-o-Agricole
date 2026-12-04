@@ -69,7 +69,17 @@
           Afficher la meteo
         </button>
       </section>
-      <section class="grid grid-cols-2 gap-3" id="meteo-data-card"></section>
+      <section class="grid grid-cols-2 gap-3" id="meteo-data-card">
+        <div
+          id="loading-spinner"
+          class="hidden flex flex-col items-center col-span-4 m-5"
+        >
+          <button type="button" class=" h-20 w-50" disabled>
+            <i class="fa-solid fa-rotate animate-spin text-4xl"></i>
+            Chargement ...
+          </button>
+        </div>
+      </section>
     </main>
     <footer class="pt-2 border-t-1 border-[#243a2c]">
       <p class="text-center text-sm text-[#b9e8c1]">develope by @whoknows</p>

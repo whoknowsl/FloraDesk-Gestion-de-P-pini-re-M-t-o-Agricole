@@ -67,6 +67,7 @@ export function renderPlants(targetElement, plantes) {
     targetElement.insertAdjacentHTML("beforeend", planteCard);
   });
 }
+//message empty list
 export function messageEmptyList(targetElement, plants) {
   if (plants.length == 0) {
     targetElement.innerHTML = "";
@@ -138,4 +139,10 @@ export function displayMeteo(city, data, targetElement) {
         </div>`;
 
   targetElement.insertAdjacentHTML("beforeend", cardMeteo);
+}
+//display error message
+export function displayErrorMessage(targetElement, messageContent) {
+  targetElement.innerHTML = "";
+  const message = `<p class= text-4xl>${messageContent}</p>`;
+  targetElement.insertAdjacentHTML("beforeend", message);
 }
