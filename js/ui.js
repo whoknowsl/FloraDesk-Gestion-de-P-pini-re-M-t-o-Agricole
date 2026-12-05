@@ -1,11 +1,11 @@
 function displayTempMessage(value) {
   let warningMessage = null;
   let iconWeather = null;
-  if (value <= 26 && value > 20) {
+  if (value > 20) {
     warningMessage =
       " Il fait un grand soleil aujourd'hui ! N'oublie pas de prendre tes lunettes de soleil.";
     iconWeather = `<i class="fa-solid fa-sun"></i>`;
-  } else if (value <= 20 && value > 10) {
+  } else if (value > 10) {
     warningMessage =
       "Le temps est agréable et calme aujourd'hui. C'est une journée idéale pour sortir !";
     iconWeather = `<i class="fa-solid fa-cloud-sun"></i>`;
@@ -71,7 +71,7 @@ export function renderPlants(targetElement, plantes) {
 export function messageEmptyList(targetElement, plants) {
   if (plants.length == 0) {
     targetElement.innerHTML = "";
-    const message = `<div class ="flex flex-col items center justify-center gap-3"><img class ="w-full rounded-xl" src="/imgs/image-no-data-found.png"><h1 class="font-bold text-4xl text-center">No Resault</h1><p class = "text-center">Your collection list is empty</p></div>`;
+    const message = `<div class ="col-span-5 flex flex-col items center justify-center gap-3"><img class ="w-50 self-center rounded-xl" src="/imgs/image-no-data-found.png"><h1 class="font-bold text-4xl text-center">No Resault</h1><p class = "text-center">Your collection list is empty</p></div>`;
     targetElement.insertAdjacentHTML("beforeend", message);
   }
 }

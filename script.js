@@ -16,6 +16,7 @@ const closeForm = document.querySelector("#close-form");
 const inventaireList = document.querySelector("#inventaire-list");
 const annulerFormBtn = document.querySelector("#annuler-form-btn");
 const confirmDelete = document.querySelector("#confirm-delete");
+const cancelDelete = document.querySelector("#cancel-delete");
 const planteName = document.querySelector("#plante-name");
 const formExposition = document.querySelector("#form-exposition");
 const formCategorie = document.querySelector("#form-categorie");
@@ -37,7 +38,7 @@ const selectedSort = document.querySelector("#sort");
 let editingId = null;
 let deletingId = null;
 //getting the data from localStorage
-const plants = JSON.parse(localStorage.getItem("data")) || [];
+const plants = await loadPlants();
 loadPlants();
 renderPlants(inventaireList, plants);
 messageEmptyList(inventaireList, plants);
@@ -69,6 +70,10 @@ inventaireList.addEventListener("click", (e) => {
 });
 confirmDelete.addEventListener("click", () => {
   deletePlante(deletingId);
+  deletingId = null;
+});
+cancelDelete.addEventListener("click", () => {
+  deleteModal.classList.add("hidden");
   deletingId = null;
 });
 planteForm.addEventListener("submit", (e) => {
