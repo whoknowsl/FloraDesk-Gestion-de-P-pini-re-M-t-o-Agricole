@@ -1,6 +1,7 @@
 // importing the functions touse them in the this file
 import { renderPlants, messageEmptyList } from "./js/ui.js";
 import { loadPlants } from "./js/api.js";
+// import { filterdArray } from "./js/calculation.js";
 import {
   validateName,
   validateQuantite,
@@ -159,49 +160,56 @@ function deletePlante(id) {
   deleteModal.classList.add("hidden");
 }
 //
-inputRechercher.addEventListener("input", (e) => {
-  let recherch = e.target.value;
-  const filterdPlants = plants.filter((plant) =>
-    plant.name.toLowerCase().includes(recherch.toLowerCase()),
+const etat = { rechercher: "", category: "toutes", order: "a" };
+function filterdArray(rechercher, category, order) {
+  const filterdArray = plants.filter(
+    (p) =>
+      p.name.toLowerCase().includes(rechercher) &&
+      (category === "toutes" || category === p.category),
   );
-  renderPlants(inventaireList, filterdPlants);
-  messageEmptyList(inventaireList, filterdPlants);
-});
-selecteCategorie.addEventListener("change", (e) => {
-  let categoryType = e.target.value;
-  console.log(categoryType);
-  if (categoryType == "toutes") {
-    renderPlants(inventaireList, plants);
-    messageEmptyList(inventaireList, plants);
+  if (order == "a") {
+    return filterdArray.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (order == "z") {
+    return filterdArray.sort((a, b) => b.name.localeCompare(a.name));
+  } else if (order == "highPrice") {
+    return filterdArray.sort((a, b) => a.price - b.price);
+  } else if (order == "lowestprice") {
+    return filterdArray.sort((a, b) => b.price - a.price);
+  } else if (order == "stock") {
+    return filterdArray.sort((a, b) => b.quantity - a.quantity);
   } else {
-    const filterdPlants = plants.filter(
-      (plant) => plant.category == categoryType,
-    );
-    renderPlants(inventaireList, filterdPlants);
-    messageEmptyList(inventaireList, filterdPlants);
+    return filterdArray;
   }
+}
+inputRechercher.addEventListener("input", () => {
+  etat.rechercher = inputRechercher.value;
+  console.log(etat.rechercher);
+  const plantesFilterd = filterdArray(
+    etat.rechercher,
+    etat.category,
+    etat.order,
+  );
+  renderPlants(inventaireList, plantesFilterd);
+  messageEmptyList(inventaireList, plantesFilterd);
+});
+
+selecteCategorie.addEventListener("change", () => {
+  etat.category = selecteCategorie.value;
+  const plantesFilterd = filterdArray(
+    etat.rechercher,
+    etat.category,
+    etat.order,
+  );
+  renderPlants(inventaireList, plantesFilterd);
+  messageEmptyList(inventaireList, plantesFilterd);
 });
 selectedSort.addEventListener("change", (e) => {
-  const typeOrder = e.target.value;
-  if (typeOrder == "a") {
-    const orderedPlants = plants.sort((a, b) => a.name.localeCompare(b.name));
-    renderPlants(inventaireList, orderedPlants);
-    messageEmptyList(inventaireList, orderedPlants);
-  } else if (typeOrder == "z") {
-    const orderedPlants = plants.sort((a, b) => b.name.localeCompare(a.name));
-    renderPlants(inventaireList, orderedPlants);
-    messageEmptyList(inventaireList, orderedPlants);
-  } else if (typeOrder == "highPrice") {
-    const orderedPlants = plants.sort((a, b) => a.price - b.price);
-    renderPlants(inventaireList, orderedPlants);
-    messageEmptyList(inventaireList, orderedPlants);
-  } else if (typeOrder == "lowestprice") {
-    const orderedPlants = plants.sort((a, b) => b.price - a.price);
-    renderPlants(inventaireList, orderedPlants);
-    messageEmptyList(inventaireList, orderedPlants);
-  } else if (typeOrder == "stock") {
-    const orderedPlants = plants.sort((a, b) => b.quantity - a.quantity);
-    renderPlants(inventaireList, orderedPlants);
-    messageEmptyList(inventaireList, orderedPlants);
-  }
+  etat.order = e.target.value;
+  const plantesFilterd = filterdArray(
+    etat.rechercher,
+    etat.category,
+    etat.order,
+  );
+  renderPlants(inventaireList, plantesFilterd);
+  messageEmptyList(inventaireList, plantesFilterd);
 });
