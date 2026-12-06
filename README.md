@@ -7,8 +7,8 @@ Project built for the Simplon / YouCode Safi brief _"Connecting a web applicatio
 ## Links
 
 - GitHub: https://github.com/whoknowsl/FloraDesk-Gestion-de-P-pini-re-Mto-Agricole
-- Presentation (Canva): https://canva.link/y8w21dpyy69cl8j
-- Jira board: project **FDG** (FloraDesk: Gestion de Pépinière & Météo Agricole)
+- Presentation (Canva): https://share.gemini.google/UUUBhm7qocAA
+- Jira board: project **FDG** [(FloraDesk: Gestion de Pépinière & Météo Agricole)](https://youssefodada11-1792404626511.atlassian.net/jira/software/projects/FDG/boards/34?filter=&groupBy=none&atlOrigin=eyJpIjoiOGMzODk3OGI5ZmJiNGE0M2FjNTE5ZDYxNjFmNDc4ZmEiLCJwIjoiaiJ9)
 - Live demo: _add your GitHub Pages / Netlify / Vercel link here_
 
 ## Screenshots
