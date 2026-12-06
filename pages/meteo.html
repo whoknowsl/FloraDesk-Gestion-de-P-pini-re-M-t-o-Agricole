@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Météo</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script type="module" src="/js/meteo.js"></script>
+  </head>
+  <body class="bg-[#0f1a14] text-[#e8f1ea]">
+    <header
+      class="sticky top-0 bg-[#13221a] text-white flex justify-between px-4 py-5"
+    >
+      <div class="flex items-center gap-1" id="logo">
+        <i class="fa-solid fa-leaf text-green-500 text-2xl"></i>
+        <h1 class="text-4xl">FloraDesk</h1>
+      </div>
+      <nav class="self-center">
+        <ul class="flex items-center list-none gap-5">
+          <a href="../index.html"><li>Inventaire</li></a>
+          <a href="meteo.html"
+            ><li class="bg-[#1f3a2a] px-3 py-2 rounded-2xl">Meteo</li>
+          </a>
+        </ul>
+      </nav>
+    </header>
+    <main class="min-h-screen flex flex-col gap-3 py-3 px-2">
+      <h1 class="text-4xl">Météo de la pépinière</h1>
+      <section class="md:grid grid-cols-4 gap-4" id="rechercher">
+        <div class="flex flex-col col-span-2 gap-2">
+          <label class="text-[#b9e8c1]" for="input-ville"
+            >Ou saisir une ville</label
+          >
+          <input
+            class="rounded-xl p-2 border-1 border-[#243a2c]"
+            type="text"
+            id="input-ville"
+            placeholder="Ex. Safi"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-[#b9e8c1]" for="citys">Villes</label>
+          <select
+            class="p-2 rounded-xl bg-[#0f1a14] flex items-center"
+            id="citys"
+          >
+            <option value="Rabat">Rabat</option>
+            <option value="Youssoufia">Youssoufia</option>
+            <option value="Nador">Nador</option>
+            <option value="Safi">Safi</option>
+            <option value="Casablanca">Casablanca</option>
+            <option value="Agadir">Agadir</option>
+            <option value="Marrakech">Marrakech</option>
+            <option value="Meknès">Meknès</option>
+          </select>
+        </div>
+
+        <button
+          class="mt-7 bg-[#7bd389] text-[#0b1a10] rounded-2xl p-2 font-semibold cursor-pointer"
+          id="btn-display-weather"
+          type="button"
+        >
+          Afficher la meteo
+        </button>
+      </section>
+      <section class="md:grid grid-cols-2 gap-3" id="meteo-data-card">
+        <div
+          id="loading-spinner"
+          class="hidden flex flex-col items-center col-span-4 m-5"
+        >
+          <button type="button" class=" h-20 w-50" disabled>
+            <i class="fa-solid fa-rotate animate-spin text-4xl"></i>
+            Chargement ...
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="pt-2 border-t-1 border-[#243a2c]">
+      <p class="text-center text-sm text-[#b9e8c1]">develope by @whoknows</p>
+    </footer>
+  </body>
+</html>
