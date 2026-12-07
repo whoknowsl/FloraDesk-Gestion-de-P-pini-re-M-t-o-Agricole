@@ -22,10 +22,10 @@ export function validateQuantite(number, message) {
 
 export function validatePrice(number, message) {
   const regex = /^\d+(\.\d{1,2})?$/;
-  if (!regex.test(number.value)) {
-    message.textContent = "Veuillez entrer un prix valide.";
-  } else if (number.value == "") {
+  if (number.value == "") {
     message.textContent = "Merci d'entrer un nombre valide.";
+  } else if (!regex.test(number.value)) {
+    message.textContent = "Veuillez entrer un prix valide.";
   } else {
     message.textContent = "";
   }
